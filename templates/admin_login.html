@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <rect x="5" y="11" width="14" height="10" rx="2" stroke="#1D9E75" stroke-width="1.5"/>
+        <path d="M8 11V7a4 4 0 118 0v4" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h2>Admin Access</h2>
+    <p>Enter the admin code to access the database.</p>
+    <form method="POST" action="{{ url_for('admin_login') }}" class="login-form">
+      <div class="form-group">
+        <input type="password" name="admin_code" placeholder="Enter admin code…" required autofocus>
+      </div>
+      <button type="submit" class="btn btn-primary login-submit">Access Database →</button>
+    </form>
+    <p class="login-note">Restricted access · StudiaKair Admin</p>
+  </div>
+</div>
+{% endblock %}

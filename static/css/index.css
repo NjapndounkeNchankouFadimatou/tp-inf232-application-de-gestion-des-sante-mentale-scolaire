@@ -1,0 +1,108 @@
+/* ============================================================
+   index.css — StudiaKair
+   Universal base parameters
+   Import order in base.html: index.css → style.css → responsive.css
+   ============================================================ */
+
+/* ── ROOT FONT SIZE (1rem = 10px) ──────────────────────── */
+html {
+  font-size: 10px;         /* 1rem = 10px — makes all rem easy to read  */
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+/* ── UNIVERSAL BOX-SIZING ──────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── BODY DEFAULTS ─────────────────────────────────────── */
+body {
+  font-size: 1.4rem;       /* 14px */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── TYPOGRAPHY RESET ──────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: 1.3;
+}
+
+p {
+  line-height: 1.7;
+}
+
+/* ── MEDIA RESET ───────────────────────────────────────── */
+img,
+video,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── LINK RESET ────────────────────────────────────────── */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ── LIST RESET ────────────────────────────────────────── */
+ul, ol {
+  list-style: none;
+}
+
+/* ── FORM ELEMENT RESET ────────────────────────────────── */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ── TABLE RESET ───────────────────────────────────────── */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* ── SELECTION COLOR ───────────────────────────────────── */
+::selection {
+  background-color: #E1F5EE;
+  color: #0F6E56;
+}
+
+/* ── SCROLLBAR (webkit) ────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F6F4;
+}
+::-webkit-scrollbar-thumb {
+  background: #9FE1CB;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1D9E75;
+}

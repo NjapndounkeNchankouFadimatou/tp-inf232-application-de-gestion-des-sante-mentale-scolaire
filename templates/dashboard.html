@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_css %}
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container-dashboard page-section">
+
+  <div class="dashboard-header">
+    <div>
+      <span class="section-tag">Live Analysis</span>
+      <h2>Well-being Dashboard</h2>
+      <p>Data updates automatically after each submission.</p>
+    </div>
+    <span class="badge badge-green">{{ indicators.total_responses }} responses</span>
+  </div>
+
+  <!-- SECTION 1 — Key Indicators -->
+  <div class="section-header">
+    <span class="section-tag">Section 1 — Key Indicators</span>
+  </div>
+  <div class="metrics-grid mb-xl">
+    <div class="card-metric">
+      <div class="metric-label">Average Stress</div>
+      <div class="metric-val">{{ indicators.avg_stress }}<small> / 10</small></div>
+    </div>
+    <div class="card-metric">
+      <div class="metric-label">Average Sleep</div>
+      <div class="metric-val">{{ indicators.avg_sleep }}<small> hrs</small></div>
+    </div>
+    <div class="card-metric">
+      <div class="metric-label">Experienced Discrimination</div>
+      <div class="metric-val">{{ indicators.pct_discrimination }}<small>%</small></div>
+    </div>
+    <div class="card-metric">
+      <div class="metric-label">Considered Dropout</div>
+      <div class="metric-val">{{ indicators.pct_dropout }}<small>%</small></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 2 — Mental Health -->
+  <div class="section-header">
+    <span class="section-tag">Section 2 — Mental Health</span>
+    <h3>Stress & Age Analysis</h3>
+  </div>
+  <div class="charts-grid mb-xl">
+    <div class="card">
+      <div class="chart-title">Stress level distribution</div>
+      <div class="chart-sub">Q1 — Scale 1–10</div>
+      {{ chart_stress | safe }}
+    </div>
+    <div class="card">
+      <div class="chart-title">Stress level by age range</div>
+      <div class="chart-sub">Q1 × Profile — Colored bar chart</div>
+      {{ chart_stress_by_age | safe }}
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 3 — Sociocultural Realities -->
+  <div class="section-header">
+    <span class="section-tag">Section 3 — Sociocultural Realities</span>
+    <h3>Discrimination, Ethnicity & Belonging</h3>
+  </div>
+  <div class="charts-grid-s3 mb-xl">
+    <div class="card">
+      <div class="chart-title">Experienced discrimination</div>
+      <div class="chart-sub">Q7 — Yes / No / Prefer not to say</div>
+      {{ chart_discrim_pie | safe }}
+    </div>
+    <div class="card">
+      <div class="chart-title">Ethnicity impact by region</div>
+      <div class="chart-sub">Q9 × Region — Histogram</div>
+      {{ chart_ethnicity | safe }}
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 4 — Cross Analysis -->
+  <div class="section-header">
+    <span class="section-tag">Section 4 — Cross Analysis</span>
+    <h3>The most insightful section</h3>
+    <p>Correlations between discrimination and academic outcomes.</p>
+  </div>
+  <div class="charts-grid mb-xl">
+    <div class="card">
+      <div class="chart-title">Average stress by discrimination experience</div>
+      <div class="chart-sub">Q1 × Q7</div>
+      {{ chart_stress_x_discrim | safe }}
+    </div>
+    <div class="card">
+      <div class="chart-title">Average motivation by discrimination experience</div>
+      <div class="chart-sub">Q5 × Q7</div>
+      {{ chart_motiv_x_discrim | safe }}
+    </div>
+    <div class="card span-2">
+      <div class="chart-title">Dropout thoughts by discrimination experience</div>
+      <div class="chart-sub">Q6 × Q7</div>
+      {{ chart_dropout_x_discrim | safe }}
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">Key Insight</div>
+    <div class="insight-text">Students who have experienced discrimination show significantly higher stress levels and lower motivation scores. This highlights a direct link between sociocultural realities and mental well-being.</div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.js-plotly-plot').forEach(plot => {
+      Plotly.relayout(plot, { autosize: true });
+    });
+  });
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.js-plotly-plot').forEach(plot => {
+      Plotly.relayout(plot, { autosize: true });
+    });
+  });
+</script>
+{% endblock %}

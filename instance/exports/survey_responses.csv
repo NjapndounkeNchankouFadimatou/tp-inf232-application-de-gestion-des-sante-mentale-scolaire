@@ -1,0 +1,12 @@
+id,user_id,stress_level,sleep_hours,concentration,motivation,dropout_thoughts,discrimination,discrim_form,ethnicity_impact,school_support,belonging_help
+1,3,8,3.0,4,8,3-5 times,Yes,Exclusion from groups,"Yes, positively",Not at all,A little
+2,4,7,3.0,5,8,More than 5,Yes,Grade favouritism,"Yes, negatively",Not at all,A lot
+3,5,9,3.0,7,3,1-2 times,Yes,Grade favouritism,"Yes, negatively",Not at all,A little
+4,7,7,3.0,4,6,More than 5,No,Social rejection,"Yes, negatively",Not at all,A little
+5,9,6,3.0,4,4,3-5 times,Yes,Other,"Yes, negatively",Moderately,Not at all
+6,10,5,7.0,4,1,More than 5,Yes,Humiliating remarks,"Yes, negatively",A little,On the contrary
+7,12,6,7.0,4,7,3-5 times,Yes,Exclusion from groups,No influence,A lot,Not at all
+8,13,6,3.0,5,5,1-2 times,Prefer not to say,Exclusion from groups,No influence,Moderately,Not at all
+9,14,5,4.0,4,5,1-2 times,No,Exclusion from groups,Don't know,A little,A little
+10,15,4,6.0,3,6,1-2 times,No,Exclusion from groups,Don't know,Moderately,Not at all
+11,16,5,6.0,4,6,3-5 times,No,Other,No influence,A lot,On the contrary

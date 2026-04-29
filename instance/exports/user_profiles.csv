@@ -1,0 +1,12 @@
+id,gender,age_range,level,region
+3,Male,22-25,Licence 1,Sud
+4,Female,22-25,Licence 3,Sud
+5,Male,22-25,Licence 2,Littoral
+7,Female,18-21,Master 1,Ouest
+9,Female,22-25,Master 1,Adamaoua
+10,Female,22-25,Master 1,Sud
+12,Prefer not to say,26+,Licence 2,Nord
+13,Male,22-25,Master 1,Nord
+14,Female,18-21,Licence 1,Ouest
+15,Male,18-21,Licence 1,Sud
+16,Female,18-21,Doctorat,Extrême-Nord

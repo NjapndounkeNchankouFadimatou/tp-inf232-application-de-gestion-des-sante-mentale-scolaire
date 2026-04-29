@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+
+<div class="welcome-grid">
+
+  <!-- LEFT — intro -->
+  <div class="welcome-left">
+    <span class="section-tag">INF 232 EC2 — 2025</span>
+    <h1>Understanding student well-being in Cameroon</h1>
+    <p>This survey explores the link between mental health and sociocultural realities in Cameroonian schools.
+       Your participation is 100% anonymous and takes about 5 minutes.</p>
+    <div class="welcome-stat-grid">
+      <div class="welcome-stat">
+        <span class="welcome-stat-num">2</span>
+        <span class="welcome-stat-label">Research themes</span>
+      </div>
+      <div class="welcome-stat">
+        <span class="welcome-stat-num">~5 min</span>
+        <span class="welcome-stat-label">Survey duration</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT — form -->
+  <div class="welcome-right">
+    <div class="welcome-form-inner">
+      <span class="section-tag">Step 1 of 2</span>
+      <h2>Tell us about yourself</h2>
+      <p>4 quick questions — no sensitive personal info required.</p>
+
+      <div class="step-dots">
+        <div class="step-dot active" id="dot-0"></div>
+        <div class="step-dot" id="dot-1"></div>
+        <div class="step-dot" id="dot-2"></div>
+        <div class="step-dot" id="dot-3"></div>
+      </div>
+
+      <form method="POST" action="{{ url_for('submit_profile') }}" id="profile-form">
+
+        <!-- Q1: Gender -->
+        <div id="step-0" class="form-step">
+          <div class="form-group">
+            <div class="form-label">Q1 — What is your gender?</div>
+            <div class="options-list">
+              <label class="option-card"><input type="radio" name="gender" value="Female"> <span>Female</span></label>
+              <label class="option-card"><input type="radio" name="gender" value="Male"> <span>Male</span></label>
+              <label class="option-card"><input type="radio" name="gender" value="Prefer not to say"> <span>Prefer not to say</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2: Age -->
+        <div id="step-1" class="form-step hidden">
+          <div class="form-group">
+            <div class="form-label">Q2 — What is your age range?</div>
+            <div class="options-list">
+              <label class="option-card"><input type="radio" name="age_range" value="Under 18"> <span>Under 18</span></label>
+              <label class="option-card"><input type="radio" name="age_range" value="18-21"> <span>18 — 21 years</span></label>
+              <label class="option-card"><input type="radio" name="age_range" value="22-25"> <span>22 — 25 years</span></label>
+              <label class="option-card"><input type="radio" name="age_range" value="26+"> <span>26 and above</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3: Level -->
+        <div id="step-2" class="form-step hidden">
+          <div class="form-group">
+            <div class="form-label">Q3 — What is your current study level?</div>
+            <select name="level" id="level-select">
+              <option value="">— Select your level —</option>
+              <option value="Lycée">High School (Terminale)</option>
+              <option value="Licence 1">Licence 1</option>
+              <option value="Licence 2">Licence 2</option>
+              <option value="Licence 3">Licence 3</option>
+              <option value="Master 1">Master 1</option>
+              <option value="Master 2">Master 2</option>
+              <option value="Doctorat">Doctorate</option>
+              <option value="Formation pro">Professional Training</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Q4: Region -->
+        <div id="step-3" class="form-step hidden">
+          <div class="form-group">
+            <div class="form-label">Q4 — What is your region of origin?</div>
+            <select name="region" id="region-select">
+              <option value="">— Select your region —</option>
+              <option value="Adamaoua">Adamaoua</option>
+              <option value="Centre">Centre</option>
+              <option value="Est">Est</option>
+              <option value="Extrême-Nord">Extrême-Nord</option>
+              <option value="Littoral">Littoral</option>
+              <option value="Nord">Nord</option>
+              <option value="Nord-Ouest">Nord-Ouest</option>
+              <option value="Ouest">Ouest</option>
+              <option value="Sud">Sud</option>
+              <option value="Sud-Ouest">Sud-Ouest</option>
+              <option value="Outside Cameroon">Outside Cameroon</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button type="button" class="btn btn-secondary" id="btn-back" style="visibility:hidden" onclick="prevStep()">← Back</button>
+          <span class="step-counter" id="step-counter">1 / 4</span>
+          <button type="button" class="btn btn-primary" id="btn-next" onclick="nextStep()" disabled>Next →</button>
+        </div>
+        <button type="submit" id="btn-submit" class="btn btn-primary w-full mt-md hidden">Start the Survey →</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentStep = 0;
+const stepKeys  = ['gender', 'age_range', 'level', 'region'];
+
+function updateDots() {
+  for (let i = 0; i < 4; i++) {
+    const d = document.getElementById('dot-' + i);
+    d.className = 'step-dot' + (i < currentStep ? ' done' : i === currentStep ? ' active' : '');
+  }
+  document.getElementById('step-counter').textContent = (currentStep + 1) + ' / 4';
+}
+
+function checkStep() {
+  const key = stepKeys[currentStep];
+  let ok = false;
+  if (key === 'gender' || key === 'age_range') {
+    ok = !!document.querySelector(`input[name="${key}"]:checked`);
+  } else {
+    const sel = document.getElementById(key === 'level' ? 'level-select' : 'region-select');
+    ok = sel && sel.value !== '';
+  }
+  document.getElementById('btn-next').disabled = !ok;
+  if (currentStep === 3) {
+    document.getElementById('btn-submit').disabled = !ok;
+  }
+}
+
+function nextStep() {
+  if (currentStep < 3) {
+    document.getElementById('step-' + currentStep).classList.add('hidden');
+    currentStep++;
+    document.getElementById('step-' + currentStep).classList.remove('hidden');
+    document.getElementById('btn-back').style.visibility = 'visible';
+    if (currentStep === 3) {
+      document.getElementById('btn-next').classList.add('hidden');
+      document.getElementById('btn-submit').classList.remove('hidden');
+    }
+    document.getElementById('btn-next').disabled = true;
+    updateDots();
+  }
+}
+
+function prevStep() {
+  if (currentStep > 0) {
+    document.getElementById('step-' + currentStep).classList.add('hidden');
+    currentStep--;
+    document.getElementById('step-' + currentStep).classList.remove('hidden');
+    if (currentStep === 0) document.getElementById('btn-back').style.visibility = 'hidden';
+    document.getElementById('btn-next').classList.remove('hidden');
+    document.getElementById('btn-submit').classList.add('hidden');
+    document.getElementById('btn-next').disabled = false;
+    updateDots();
+  }
+}
+
+// On écoute le clic sur la CARTE entière et non plus juste l'input
+document.querySelectorAll('.option-card').forEach(card => {
+  card.addEventListener('click', function() {
+    // 1. On trouve l'input radio à l'intérieur de la carte cliquée
+    const radio = this.querySelector('input[type="radio"]');
+    if (radio) {
+      radio.checked = true; // On force la sélection du bouton radio
+      
+      // 2. Gestion visuelle : on retire la classe 'active' des autres cartes
+      const name = radio.getAttribute('name');
+      document.querySelectorAll(`input[name="${name}"]`).forEach(otherInput => {
+        otherInput.closest('.option-card').classList.remove('active');
+      });
+      
+      // 3. On ajoute la classe 'active' à la carte cliquée
+      this.classList.add('active');
+      
+      // 4. TRÈS IMPORTANT : On appelle manuellement checkStep() 
+      // pour activer le bouton "Next" immédiatement
+      checkStep();
+    }
+  });
+});
+
+// Gardez aussi ces deux lignes pour les menus déroulants
+document.getElementById('level-select').addEventListener('change', checkStep);
+document.getElementById('region-select').addEventListener('change', checkStep);
+document.getElementById('level-select').addEventListener('change', checkStep);
+document.getElementById('region-select').addEventListener('change', checkStep);
+</script>
+{% endblock %}

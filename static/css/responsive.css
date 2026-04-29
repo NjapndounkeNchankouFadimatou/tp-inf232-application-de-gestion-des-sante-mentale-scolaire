@@ -1,0 +1,363 @@
+/* ============================================================
+   responsive.css — StudiaKair
+   ALL responsive rules — media queries only
+   Loaded LAST after index.css and style.css
+   Breakpoints:
+     - Tablet  : max-width 900px
+     - Mobile  : max-width 600px
+     - Small   : max-width 400px
+   ============================================================ */
+
+
+/* ============================================================
+   TABLET — max-width: 900px
+   ============================================================ */
+@media (max-width: 900px) {
+
+  /* Navbar */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: var(--navbar-h);
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-bottom: 0.1rem solid var(--border);
+    padding: var(--sp-md) var(--sp-xl);
+    gap: var(--sp-sm);
+    box-shadow: var(--shadow-md);
+    z-index: 99;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links a {
+    font-size: 1.4rem;
+    padding: var(--sp-sm) 0;
+    border-bottom: none;
+    border-left: 0.2rem solid transparent;
+    padding-left: var(--sp-sm);
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    border-left-color: var(--green);
+    border-bottom: none;
+    padding-left: var(--sp-md);
+  }
+
+  .nav-hamburger {
+    display: flex;
+  }
+
+  /* Typography */
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 2.0rem; }
+  h3 { font-size: 1.6rem; }
+
+  /* Container */
+  .container    { padding: 0 var(--sp-lg); }
+  .container-sm { padding: 0 var(--sp-lg); }
+
+  /* Dashboard */
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .charts-grid  { grid-template-columns: 1fr; }
+
+  /* Welcome page */
+  .welcome-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-left {
+    padding: var(--sp-xl) var(--sp-lg);
+    min-height: 28rem;
+  }
+
+  .welcome-left h1 { font-size: 2.4rem; }
+
+  .welcome-right {
+    padding: var(--sp-xl) var(--sp-lg);
+  }
+
+  .welcome-form-inner {
+    max-width: 100%;
+  }
+
+  /* About page */
+  .about-grid   { grid-template-columns: 1fr; }
+  .steps-grid   { grid-template-columns: 1fr; }
+
+  .about-hero {
+    padding: var(--sp-xl) var(--sp-lg);
+  }
+
+  /* Footer */
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--sp-sm);
+    padding: var(--sp-md) var(--sp-lg);
+  }
+
+  /* Data table */
+  .search-bar { flex-direction: column; align-items: flex-start; }
+  .search-bar input { max-width: 100%; }
+}
+
+
+/* ============================================================
+   MOBILE — max-width: 600px
+   ============================================================ */
+@media (max-width: 600px) {
+
+  /* Typography */
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.8rem; }
+
+  /* Container */
+  .container    { padding: 0 var(--sp-md); }
+  .container-sm { padding: 0 var(--sp-md); }
+
+  /* Navbar */
+  .navbar { padding: 0 var(--sp-md); }
+
+  .nav-logo-name { font-size: 1.4rem; }
+  .nav-logo-sub  { display: none; }
+
+  /* Buttons */
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Hero buttons row */
+  .hero-btns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Cards */
+  .card { padding: var(--sp-md); }
+
+  /* Dashboard */
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .metric-val { font-size: 2.0rem; }
+
+  /* Welcome 
+  .welcome-left {
+    padding: var(--sp-lg) var(--sp-md);
+  }
+
+  .welcome-right {
+    padding: var(--sp-lg) var(--sp-md);
+  }
+
+  .welcome-stat-grid {
+    grid-template-columns: 1fr 1fr;
+    max-width: 100%;
+  }
+
+  .welcome-stat-num { font-size: 1.8rem; }
+*/
+/*
+@media (max-width: 900px) {
+  .welcome-grid {
+    grid-template-columns: 1fr;
+    height: calc(100vh - var(--navbar-h) - 6.4rem);
+    overflow-y: auto;
+    padding: var(--sp-lg);
+  }
+
+  .welcome-left {
+    border: none ;
+    border-radius: 0;
+    padding: var(--sp-xl);
+  }
+
+  .welcome-right {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0;
+    padding: var(--sp-xl);
+
+  }
+
+  .welcome-left {
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding: var(--sp-xl);
+    min-height: 24rem;
+    border: none;
+  }
+
+  .welcome-right {
+    padding: var(--sp-xl);
+     border: none;
+  }
+
+  .welcome-form-inner {
+    max-width: 100%;
+  }
+
+  .welcome-stat-grid {
+    max-width: 100%;
+  }
+}
+  */
+@media (max-width: 900px) {
+  .welcome-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: calc(100vh - var(--navbar-h) - 6.4rem);
+    overflow: visible;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .welcome-left {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: var(--sp-md) var(--sp-lg);
+    flex: 0 0 auto;
+    gap: var(--sp-sm);
+  }
+
+  /* Cache les stats sur tablet pour gagner de la place */
+  .welcome-stat-grid  { display: none; }
+  .welcome-left-note  { display: none; }
+
+  .welcome-left h1 { font-size: 2.0rem; }
+  .welcome-left p  { font-size: 1.3rem; }
+
+  .welcome-right {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: var(--sp-lg);
+    flex: 1 1 auto;
+  }
+
+  .welcome-form-inner { max-width: 100%; }
+}
+
+/* ── MOBILE (max 600px) ── */
+@media (max-width: 600px) {
+  .welcome-grid {
+    padding: var(--sp-md);
+    gap: 0;
+    border-radius: 2rem;
+  }
+
+  .welcome-left {
+    padding: var(--sp-lg) var(--sp-md);
+    min-height: 20rem;
+  }
+
+  .welcome-left h1 { font-size: 2.2rem; }
+  .welcome-left p  { font-size: 1.3rem; }
+
+  .welcome-right {
+    padding: var(--sp-lg) var(--sp-md);
+  }
+
+  .welcome-stat-num { font-size: 1.8rem; }
+}
+
+
+  /* Form */
+  .scale-row { gap: 0.4rem; }
+
+  .scale-btn {
+    padding: 0.9rem 0.2rem;
+    font-size: 1.1rem;
+  }
+
+  #border{
+    border: none;
+    box-shadow: none;
+  }
+
+  /* Step dots */
+  .step-dots { gap: 0.4rem; }
+
+  /* Progress bar */
+  .progress-top { font-size: 1.1rem; }
+
+  /* Filters */
+  .filters { gap: 0.6rem; }
+  .filter-btn { font-size: 1.1rem; padding: 0.5rem 1.0rem; }
+
+  /* About */
+  .about-hero { padding: var(--sp-xl) var(--sp-md); }
+  .about-hero p { font-size: 1.3rem; }
+
+  /* Modal */
+  .modal {
+    padding: var(--sp-lg);
+    margin: var(--sp-sm);
+    border-radius: var(--r-md);
+  }
+
+  /* Data table scroll */
+  .table-wrap { overflow-x: auto; }
+
+  /* Admin buttons in table */
+  .data-table td,
+  .data-table th { padding: 0.8rem 1.0rem; font-size: 1.2rem; }
+
+  /* Flash messages */
+  .flash-messages { padding: var(--sp-sm) var(--sp-md); }
+
+  /* Form fields */
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 1.4rem; /* prevent iOS zoom on focus (needs >= 16px native, 1.4rem = 14px, acceptable) */
+    padding: 1.0rem 1.2rem;
+  }
+}
+
+
+/* ============================================================
+   SMALL PHONES — max-width: 400px
+   ============================================================ */
+@media (max-width: 400px) {
+
+  /* Typography */
+  h1 { font-size: 2.0rem; }
+  h2 { font-size: 1.6rem; }
+
+  /* Dashboard metrics: 1 column only */
+  .metrics-grid { grid-template-columns: 1fr; }
+
+  /* Welcome stats: 1 column */
+  .welcome-stat-grid { grid-template-columns: 1fr; }
+
+  /* Scale buttons: smaller */
+  .scale-btn {
+    padding: 0.8rem 0.1rem;
+    font-size: 1.0rem;
+  }
+
+  /* Badge smaller */
+  .badge { font-size: 1.0rem; padding: 0.3rem 0.9rem; }
+
+  /* Container tighter */
+  .container    { padding: 0 var(--sp-sm); }
+  .container-sm { padding: 0 var(--sp-sm); }
+
+  /* Navbar tighter */
+  .navbar { padding: 0 var(--sp-sm); }
+}

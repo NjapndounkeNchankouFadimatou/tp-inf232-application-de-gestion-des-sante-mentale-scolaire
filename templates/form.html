@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+{% block title %}Survey{% endblock %}
+
+{% block content %}
+<div class="container-sm page-section" id="border">
+  <div class="survey-header">
+    <span class="section-tag">Step 2 of 2 — Main Survey</span>
+    <h2>Student Well-being Survey</h2>
+    <p>10 questions · Anonymous · ~5 minutes. Answer as honestly as possible.</p>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span id="prog-label">Question 1 of 10</span>
+      <span id="prog-pct">10%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+
+  <form method="POST" action="{{ url_for('submit_survey') }}" id="survey-form">
+
+    <!-- Q1 Stress -->
+    <div class="survey-card" id="sq-0">
+      <div class="q-number">Question 1 — Stress</div>
+      <div class="q-text">On a scale of 1 to 10, what is your average stress level during class periods?</div>
+      <div class="q-hint">1 = not stressed at all · 10 = extremely stressed</div>
+      <div class="form-group">
+        <div class="scale-row" id="scale-stress"></div>
+        <div class="scale-labels"><span>Not stressed</span><span>Extremely stressed</span></div>
+
+      </div>
+    </div>
+
+    <!-- Q2 Sleep -->
+    <div class="survey-card hidden" id="sq-1">
+      <div class="q-number">Question 2 — Sleep</div>
+      <div class="q-text">How many hours do you sleep on average per night during the school year?</div>
+      <div class="q-hint">Enter a number (e.g. 5, 6, 7…)</div>
+      <div class="form-group">
+        <div class="sleep-input-wrap">
+          <input type="number" name="sleep_hours" id="val-sleep" min="1" max="12" step="0.5" placeholder="e.g. 6.5">
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 Concentration -->
+    <div class="survey-card hidden" id="sq-2">
+      <div class="q-number">Question 3 — Concentration</div>
+      <div class="q-text">How many times per week do you struggle to concentrate in class due to concerns related to tribal tensions?</div>
+      <div class="q-hint">0 = never · 7 = every day</div>
+      <div class="form-group">
+        <div class="scale-row" id="scale-concentration"></div>
+        <div class="scale-labels"><span>Never</span><span>Every day</span></div>
+
+      </div>
+    </div>
+
+    <!-- Q4 Motivation -->
+    <div class="survey-card hidden" id="sq-3">
+      <div class="q-number">Question 4 — Motivation</div>
+      <div class="q-text">On a scale of 1 to 10, how motivated do you feel in your studies right now?</div>
+      <div class="q-hint">1 = not motivated at all · 10 = very motivated</div>
+      <div class="form-group">
+        <div class="scale-row" id="scale-motivation"></div>
+        <div class="scale-labels"><span>Not motivated</span><span>Very motivated</span></div>
+
+      </div>
+    </div>
+
+    <!-- Q5 Dropout -->
+    <div class="survey-card hidden" id="sq-4">
+      <div class="q-number">Question 5 — Academic Persistence</div>
+      <div class="q-text">How many times have you considered dropping out this academic year?</div>
+      <div class="options-list">
+        <label class="option-card"><input type="radio" name="dropout_thoughts" value="Never"> <span>Never</span></label>
+        <label class="option-card"><input type="radio" name="dropout_thoughts" value="1-2 times"> <span>1–2 times</span></label>
+        <label class="option-card"><input type="radio" name="dropout_thoughts" value="3-5 times"> <span>3–5 times</span></label>
+        <label class="option-card"><input type="radio" name="dropout_thoughts" value="More than 5"> <span>More than 5 times</span></label>
+      </div>
+    </div>
+
+    <!-- Q6 Discrimination -->
+    <div class="survey-card hidden" id="sq-5">
+      <div class="q-number">Question 6 — Discrimination</div>
+      <div class="q-text">Have you experienced discrimination in your institution due to your ethnic or regional origin?</div>
+      <div class="q-hint">Your answer is anonymous and confidential.</div>
+      <div class="options-list">
+        <label class="option-card"><input type="radio" name="discrimination" value="Yes"> <span>Yes</span></label>
+        <label class="option-card"><input type="radio" name="discrimination" value="No"> <span>No</span></label>
+        <label class="option-card"><input type="radio" name="discrimination" value="Prefer not to say"> <span>Prefer not to say</span></label>
+      </div>
+    </div>
+
+    <!-- Q7 Form of discrimination -->
+    <div class="survey-card hidden" id="sq-6">
+      <div class="q-number">Question 7 — Form of Discrimination</div>
+      <div class="q-text">If yes, in what form did this discrimination manifest itself?</div>
+      <div class="q-hint">You can skip this if it does not apply to you.</div>
+      <div class="options-list">
+        <label class="option-card"><input type="radio" name="discrim_form" value="Social rejection"> <span>Social rejection</span></label>
+        <label class="option-card"><input type="radio" name="discrim_form" value="Grade favouritism"> <span>Grade favouritism</span></label>
+        <label class="option-card"><input type="radio" name="discrim_form" value="Exclusion from groups"> <span>Exclusion from study groups</span></label>
+        <label class="option-card"><input type="radio" name="discrim_form" value="Humiliating remarks"> <span>Humiliating remarks</span></label>
+        <label class="option-card"><input type="radio" name="discrim_form" value="Other"> <span>Other</span></label>
+        <label class="option-card"><input type="radio" name="discrim_form" value="N/A"> <span>Does not apply to me</span></label>
+      </div>
+    </div>
+
+    <!-- Q8 Ethnicity impact -->
+    <div class="survey-card hidden" id="sq-7">
+      <div class="q-number">Question 8 — Academic Opportunities</div>
+      <div class="q-text">Do you think your ethnic or regional origin has influenced your academic opportunities?</div>
+      <div class="options-list">
+        <label class="option-card"><input type="radio" name="ethnicity_impact" value="Yes, positively"> <span>Yes, positively</span></label>
+        <label class="option-card"><input type="radio" name="ethnicity_impact" value="Yes, negatively"> <span>Yes, negatively</span></label>
+        <label class="option-card"><input type="radio" name="ethnicity_impact" value="No influence"> <span>No, no influence</span></label>
+        <label class="option-card"><input type="radio" name="ethnicity_impact" value="Don't know"> <span>I don't know</span></label>
+      </div>
+    </div>
+
+    <!-- Q9 School support -->
+    <div class="survey-card hidden" id="sq-8">
+      <div class="q-number">Question 9 — Institutional Support</div>
+      <div class="q-text">Does the Cameroonian school system adequately take into account student psychological well-being?</div>
+      <div class="options-list">
+        <label class="option-card"><input type="radio" name="school_support" value="Not at all"> <span>Not at all</span></label>
+        <label class="option-card"><input type="radio" name="school_support" value="A little"> <span>A little</span></label>
+        <label class="option-card"><input type="radio" name="school_support" value="Moderately"> <span>Moderately</span></label>
+        <label class="option-card"><input type="radio" name="school_support" value="A lot"> <span>A lot</span></label>
+        <label class="option-card"><input type="radio" name="school_support" value="Completely"> <span>Completely</span></label>
+      </div>
+    </div>
+
+    <!-- Q10 Belonging -->
+    <div class="survey-card hidden" id="sq-9">
+      <div class="q-number">Question 10 — Ethnic Belonging</div>
+      <div class="q-text">To what extent does your sense of belonging to your ethnic group help you overcome academic difficulties?</div>
+      <div class="options-list">
+        <label class="option-card"><input type="radio" name="belonging_help" value="A lot"> <span>A lot — a real source of strength</span></label>
+        <label class="option-card"><input type="radio" name="belonging_help" value="A little"> <span>A little — it sometimes helps</span></label>
+        <label class="option-card"><input type="radio" name="belonging_help" value="Not at all"> <span>Not at all</span></label>
+        <label class="option-card"><input type="radio" name="belonging_help" value="On the contrary"> <span>On the contrary — makes things worse</span></label>
+      </div>
+    </div>
+
+    <div class="survey-nav">
+      <button type="button" class="btn btn-secondary" id="sq-back" onclick="surveyPrev()">← Back</button>
+      <button type="button" class="btn btn-primary"   id="sq-next" onclick="surveyNext()" disabled>Next →</button>
+      <button type="submit"                           id="sq-submit" class="btn btn-primary hidden">Submit ✓</button>
+    </div>
+
+        <!-- inputs hidden ICI, toujours visibles dans le DOM -->
+    <input type="hidden" name="stress_level" id="val-stress">
+    <input type="hidden" name="concentration" id="val-concentration">
+    <input type="hidden" name="motivation" id="val-motivation">
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let sq = 0;
+const sqTotal = 10;
+
+function buildScale(id, hiddenId, max) {
+  const row = document.getElementById(id);
+  for (let i = (max === 7 ? 0 : 1); i <= max; i++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'scale-btn';
+    btn.textContent = i;
+    btn.addEventListener('click', () => {
+      row.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById(hiddenId).value = i;
+      checkSurveyStep();
+    });
+    row.appendChild(btn);
+  }
+}
+
+buildScale('scale-stress',        'val-stress',        10);
+buildScale('scale-concentration', 'val-concentration',  7);
+buildScale('scale-motivation',    'val-motivation',    10);
+
+// Set initial progress width
+document.getElementById('prog-fill').style.width = '10%';
+
+function updateProgress() {
+  const pct = Math.round(((sq + 1) / sqTotal) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = 'Question ' + (sq + 1) + ' of ' + sqTotal;
+  document.getElementById('prog-pct').textContent = pct + '%';
+}
+/*
+function checkSurveyStep() {
+  const step = document.getElementById('sq-' + sq);
+  let ok = false;
+  const hidden = step.querySelector('input[type="hidden"]');
+  const radio  = step.querySelector('input[type="radio"]:checked');
+  const number = step.querySelector('input[type="number"]');
+  if (hidden && hidden.value !== '') ok = true;
+  if (radio)  ok = true;
+  if (number && number.value !== '') ok = true;
+  document.getElementById('sq-next').disabled   = !ok;
+  document.getElementById('sq-submit').disabled = !ok;
+}*/
+function checkSurveyStep() {
+  let ok = false;
+
+  if (sq === 0) {
+    // Q1 — scale: check the standalone hidden input outside the cards
+    ok = document.getElementById('val-stress').value !== '';
+  } else if (sq === 1) {
+    // Q2 — number input
+    ok = document.getElementById('val-sleep').value !== '';
+  } else if (sq === 2) {
+    // Q3 — scale
+    ok = document.getElementById('val-concentration').value !== '';
+  } else if (sq === 3) {
+    // Q4 — scale
+    ok = document.getElementById('val-motivation').value !== '';
+  } else {
+    // Q5 à Q10 — radio buttons
+    const step = document.getElementById('sq-' + sq);
+    ok = !!step.querySelector('input[type="radio"]:checked');
+  }
+
+  document.getElementById('sq-next').disabled   = !ok;
+  document.getElementById('sq-submit').disabled = !ok;
+}
+
+function surveyNext() {
+  if (sq < sqTotal - 1) {
+    document.getElementById('sq-' + sq).classList.add('hidden');
+    sq++;
+    document.getElementById('sq-' + sq).classList.remove('hidden');
+    document.getElementById('sq-back').style.visibility = 'visible';
+    document.getElementById('sq-next').disabled = true;
+    if (sq === sqTotal - 1) {
+      document.getElementById('sq-next').classList.add('hidden');
+      document.getElementById('sq-submit').classList.remove('hidden');
+    }
+    updateProgress();
+    checkSurveyStep();
+  }
+}
+
+function surveyPrev() {
+  if (sq > 0) {
+    document.getElementById('sq-' + sq).classList.add('hidden');
+    sq--;
+    document.getElementById('sq-' + sq).classList.remove('hidden');
+    if (sq === 0) document.getElementById('sq-back').style.visibility = 'hidden';
+    document.getElementById('sq-next').classList.remove('hidden');
+    document.getElementById('sq-submit').classList.add('hidden');
+    document.getElementById('sq-next').disabled = false;
+    updateProgress();
+  }
+}
+
+document.querySelectorAll('#survey-form .option-card').forEach(card => {
+  card.addEventListener('click', function() {
+    // 1. Trouver l'input radio à l'intérieur
+    const radio = this.querySelector('input[type="radio"]');
+    if (radio) {
+      radio.checked = true;
+      
+      // 2. Mise à jour visuelle (classe 'active')
+      const name = radio.getAttribute('name');
+      document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+        input.closest('.option-card').classList.remove('active');
+      });
+      this.classList.add('active');
+      
+      // 3. Appeler la fonction spécifique au formulaire pour débloquer le bouton
+      if (typeof checkSurveyStep === 'function') {
+        checkSurveyStep();
+      }
+    }
+  });
+});
+
+
+document.getElementById('val-sleep').addEventListener('input', checkSurveyStep);
+
+document.getElementById('sq-submit').addEventListener('click', () => {
+    console.log('stress:', document.getElementById('val-stress').value);
+    console.log('concentration:', document.getElementById('val-concentration').value);
+    console.log('motivation:', document.getElementById('val-motivation').value);
+});
+
+document.getElementById('sq-submit').addEventListener('click', () => {
+    console.log('stress:', document.getElementById('val-stress').value);
+    console.log('concentration:', document.getElementById('val-concentration').value);
+    console.log('motivation:', document.getElementById('val-motivation').value);
+});
+</script>
+{% endblock %}

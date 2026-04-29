@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Data — Admin{% endblock %}
+{% block content %}
+<div class="container page-section">
+
+  <div class="data-header">
+    <div>
+      <span class="badge badge-red mb-sm">Admin Access Only</span>
+      <h2>Database View</h2>
+      <p>All collected entries. Search, update or delete any record.</p>
+    </div>
+    <div class="data-actions">
+      <a href="{{ url_for('admin_export_csv') }}" class="btn btn-secondary btn-sm">⬇ Export CSV</a>
+      <a href="{{ url_for('admin_logout') }}"     class="btn btn-danger btn-sm">Logout</a>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <form method="GET" action="{{ url_for('data') }}" class="flex gap-sm flex-wrap">
+      <input type="text" name="search" placeholder="Search by region, gender, level…" value="{{ search_query }}">
+      <button type="submit" class="btn btn-primary btn-sm">Search</button>
+      {% if search_query %}
+        <a href="{{ url_for('data') }}" class="btn btn-secondary btn-sm">Clear</a>
+      {% endif %}
+    </form>
+    <span class="badge badge-gray">{{ profiles|length }} records</span>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th><th>Gender</th><th>Age</th><th>Level</th><th>Region</th>
+          <th>Stress</th><th>Sleep</th><th>Motivation</th><th>Discrimination</th>
+          <th>Date</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in profiles %}
+        <tr>
+          <td><strong>{{ p.id }}</strong></td>
+          <td>{{ p.gender }}</td>
+          <td>{{ p.age_range }}</td>
+          <td>{{ p.level }}</td>
+          <td>{{ p.region }}</td>
+          <td>
+            {% if p.survey %}
+              <span class="badge {% if p.survey.stress_level >= 7 %}badge-red{% elif p.survey.stress_level >= 5 %}badge-amber{% else %}badge-green{% endif %}">
+                {{ p.survey.stress_level }}/10
+              </span>
+            {% else %}<span class="badge badge-gray">N/A</span>{% endif %}
+          </td>
+          <td>{% if p.survey %}{{ p.survey.sleep_hours }}h{% else %}—{% endif %}</td>
+          <td>{% if p.survey %}{{ p.survey.motivation }}/10{% else %}—{% endif %}</td>
+          <td>
+            {% if p.survey %}
+              <span class="badge {% if p.survey.discrimination == 'Yes' %}badge-red{% elif p.survey.discrimination == 'No' %}badge-green{% else %}badge-gray{% endif %}">
+                {{ p.survey.discrimination }}
+              </span>
+            {% else %}—{% endif %}
+          </td>
+          <td>{{ p.id }}</td>
+          <td>
+            <div class="table-actions">
+              <button class="btn btn-secondary btn-sm" data-modal-open="modal-edit-{{ p.id }}">✏️</button>
+              <button class="btn btn-danger btn-sm"    data-modal-open="modal-del-{{ p.id }}">🗑</button>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Edit Modal -->
+        <div class="modal-overlay" id="modal-edit-{{ p.id }}">
+          <div class="modal">
+            <div class="modal-header">
+              <div class="modal-title">Edit Entry #{{ p.id }}</div>
+              <button class="modal-close" data-modal-close>✕</button>
+            </div>
+            <form method="POST" action="{{ url_for('admin_update', profile_id=p.id) }}">
+              <div class="modal-grid">
+                <div class="form-group">
+                  <label class="form-label">Gender</label>
+                  <select name="gender">
+                    <option {% if p.gender=='Female' %}selected{% endif %}>Female</option>
+                    <option {% if p.gender=='Male' %}selected{% endif %}>Male</option>
+                    <option {% if p.gender=='Prefer not to say' %}selected{% endif %}>Prefer not to say</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Age Range</label>
+                  <select name="age_range">
+                    <option {% if p.age_range=='Under 18' %}selected{% endif %}>Under 18</option>
+                    <option {% if p.age_range=='18-21' %}selected{% endif %}>18-21</option>
+                    <option {% if p.age_range=='22-25' %}selected{% endif %}>22-25</option>
+                    <option {% if p.age_range=='26+' %}selected{% endif %}>26+</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Level</label>
+                  <input type="text" name="level" value="{{ p.level }}">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Region</label>
+                  <input type="text" name="region" value="{{ p.region }}">
+                </div>
+              </div>
+              {% if p.survey %}
+              <div class="modal-survey-block">
+                <div class="modal-survey-title">Survey Answers</div>
+                <div class="modal-grid">
+                  <div class="form-group">
+                    <label class="form-label">Stress (1–10)</label>
+                    <input type="number" name="stress_level" min="1" max="10" value="{{ p.survey.stress_level }}">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Sleep (hrs)</label>
+                    <input type="number" name="sleep_hours" min="1" max="12" step="0.5" value="{{ p.survey.sleep_hours }}">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Motivation (1–10)</label>
+                    <input type="number" name="motivation" min="1" max="10" value="{{ p.survey.motivation }}">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Discrimination</label>
+                    <select name="discrimination">
+                      <option {% if p.survey.discrimination=='Yes' %}selected{% endif %}>Yes</option>
+                      <option {% if p.survey.discrimination=='No' %}selected{% endif %}>No</option>
+                      <option {% if p.survey.discrimination=='Prefer not to say' %}selected{% endif %}>Prefer not to say</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Delete Modal -->
+        <div class="modal-overlay" id="modal-del-{{ p.id }}">
+          <div class="modal">
+            <div class="modal-header">
+              <div class="modal-title">Delete Entry #{{ p.id }}?</div>
+              <button class="modal-close" data-modal-close>✕</button>
+            </div>
+            <p class="mb-lg">This will permanently delete this profile and its linked survey response. This cannot be undone.</p>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+              <form method="POST" action="{{ url_for('admin_delete', profile_id=p.id) }}">
+                <button type="submit" class="btn btn-danger">Delete permanently</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        {% else %}
+        <tr><td colspan="11" class="text-center" style="padding: 4.8rem; color: var(--text-muted);">No entries found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

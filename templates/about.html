@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+
+<div class="about-hero">
+  <span class="badge badge-white mb-md">INF 232 EC2 — Academic Work</span>
+  <h1>About StudiaKair</h1>
+  <p>A data collection and descriptive analysis application on student well-being in Cameroonian schools.</p>
+</div>
+
+<div class="container page-section">
+
+  <div class="about-grid">
+    <div>
+      <span class="section-tag">The Project</span>
+      <h2 class="mt-xs mb-md">What is StudiaKair?</h2>
+      <p class="mb-md">StudiaKair (Amana · Zen) is a web application built for INF 232 EC2. It collects and analyses data on student well-being, focusing on two themes:</p>
+      <div class="about-theme-list">
+        <div class="card">
+          <h4 class="mb-sm" style="color: var(--green);">🧠 Mental Health in Schools</h4>
+          <p>Stress, sleep, concentration, motivation, and dropout intentions.</p>
+        </div>
+        <div class="card">
+          <h4 class="mb-sm" style="color: var(--blue);">🌍 Impact of Tribalism</h4>
+          <p>Discrimination experiences, ethnic influence on opportunities, and belonging as support.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="section-tag">Research Theme</span>
+      <h2 class="mt-xs mb-md">The Study</h2>
+      <div class="insight mb-md">
+        <div class="insight-label">Main Question</div>
+        <div class="insight-text">"Well-being of Cameroonian students: between mental health and sociocultural realities"</div>
+      </div>
+      <div class="about-bullet-list">
+        <div class="about-bullet">
+          <span class="about-bullet-arrow">→</span>
+          <span class="about-bullet-text">Measure average stress and motivation levels</span>
+        </div>
+        <div class="about-bullet">
+          <span class="about-bullet-arrow">→</span>
+          <span class="about-bullet-text">Identify the prevalence of ethnic discrimination</span>
+        </div>
+        <div class="about-bullet">
+          <span class="about-bullet-arrow">→</span>
+          <span class="about-bullet-text">Analyse correlation between discrimination and academic performance</span>
+        </div>
+        <div class="about-bullet">
+          <span class="about-bullet-arrow">→</span>
+          <span class="about-bullet-text">Propose data-driven insights for institutional improvement</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div>
+    <span class="section-tag">How It Works</span>
+    <h2 class="mt-xs">How to use the app</h2>
+    <div class="steps-grid">
+      <div class="card">
+        <span class="badge badge-green mb-md">Step 1</span>
+        <h4 class="mb-sm">Fill in your profile</h4>
+        <p>Answer 4 quick questions about your gender, age, study level, and region. No email required.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-blue mb-md">Step 2</span>
+        <h4 class="mb-sm">Complete the survey</h4>
+        <p>Answer 10 questions on stress, sleep, discrimination experiences, and sense of belonging.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-gray mb-md">Step 3</span>
+        <h4 class="mb-sm">Explore the results</h4>
+        <p>Visit the Dashboard to see live charts generated from all collected responses.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="insight mb-xl">
+    <div class="insight-label">Privacy & Data Use</div>
+    <div class="insight-text">All responses are 100% anonymous. No names or emails are collected. Data is used exclusively for academic research within INF 232 EC2.</div>
+  </div>
+
+  <div class="about-cta">
+    <h3>Ready to participate?</h3>
+    <p>Your voice matters. Help us understand student well-being better.</p>
+    <div class="about-cta-btns">
+      <a href="{{ url_for('welcome') }}"   class="btn btn-primary">Take the Survey →</a>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">View Dashboard</a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
